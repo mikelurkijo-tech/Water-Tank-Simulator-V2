@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\mikel\\Documents\\1.-MUAECI\\2 CUATRI\\TFM\\APP_CONJUNTA\\OpcUa_Tank_Unity_Server_V2\\OpcUa_Tank_Unity_Server.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\mikel\\Documents\\1.-MUAECI\\2 CUATRI\\TFM\\APP_CONJUNTA\\OpcUa_Tank_Unity_Server_V2\\OpcUa_Tank_Unity_Server.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\mikel\\Documents\\1.-MUAECI\\2 CUATRI\\TFM\\APP_CONJUNTA\\OpcUa_Tank_Unity_Server_V2\\OpcUa_Tank_Unity_Server.csproj",
+        "projectName": "OpcUa_Tank_Unity_Server",
+        "projectPath": "C:\\Users\\mikel\\Documents\\1.-MUAECI\\2 CUATRI\\TFM\\APP_CONJUNTA\\OpcUa_Tank_Unity_Server_V2\\OpcUa_Tank_Unity_Server.csproj",
+        "packagesPath": "C:\\Users\\mikel\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\mikel\\Documents\\1.-MUAECI\\2 CUATRI\\TFM\\APP_CONJUNTA\\OpcUa_Tank_Unity_Server_V2\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\mikel\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "OPCFoundation.NetStandard.Opc.Ua": {
+              "target": "Package",
+              "version": "[1.5.378.134, )"
+            },
+            "OPCFoundation.NetStandard.Opc.Ua.Configuration": {
+              "target": "Package",
+              "version": "[1.5.378.134, )"
+            },
+            "OPCFoundation.NetStandard.Opc.Ua.Core": {
+              "target": "Package",
+              "version": "[1.5.378.134, )"
+            },
+            "OPCFoundation.NetStandard.Opc.Ua.Security.Certificates": {
+              "target": "Package",
+              "version": "[1.5.378.134, )"
+            },
+            "OPCFoundation.NetStandard.Opc.Ua.Server": {
+              "target": "Package",
+              "version": "[1.5.378.134, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WPF": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

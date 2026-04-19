@@ -1,0 +1,338 @@
+﻿<Window x:Class="OpcUa_Tank_Unity_Server.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Water Tank Simulator"
+        Height="850" Width="420"
+        Background="#0F172A">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <StackPanel Margin="12">
+
+            <!-- ====================== TÍTULO ====================== -->
+            <TextBlock Text="Water Tank Simulator"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="22"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,12"/>
+
+            <!-- ====================== MODO ====================== -->
+            <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Modo de funcionamiento"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <RadioButton x:Name="RbManual"
+                                     Content="Manual"
+                                     Foreground="White"
+                                     IsChecked="True"
+                                     Checked="ModeChanged"/>
+                        <RadioButton x:Name="RbAuto"
+                                     Content="Auto"
+                                     Foreground="White"
+                                     Margin="20,0,0,0"
+                                     Checked="ModeChanged"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ====================== VELOCIDAD ====================== -->
+            <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Velocidad simulación"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="x"
+                                   Foreground="#22C55E"
+                                   FontSize="18"
+                                   Margin="0,0,5,0"/>
+                        <TextBox Width="80"
+                                 Text="{Binding SimSpeedText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding SimSpeedAppliedText}"
+                               Foreground="#22C55E"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ====================== MV ====================== -->
+            <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                <CheckBox Content="MV ABIERTA"
+                          Foreground="White"
+                          FontWeight="Bold"
+                          IsChecked="{Binding MVOpen}"
+                          IsEnabled="{Binding UiCanEditMV}"/>
+            </Border>
+
+            <!-- ====================== PANEL MANUAL ====================== -->
+            <StackPanel x:Name="PanelControlManual">
+
+                <!-- ====================== BOMBAS ====================== -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Bombas"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+
+                        <!-- B100 -->
+                        <TextBlock Text="B100" Foreground="#CBD5F5" Margin="0,8,0,0"/>
+                        <CheckBox Content="ON"
+                                  Foreground="White"
+                                  Margin="0,4,0,10"
+                                  IsChecked="{Binding B100On}"
+                                  IsEnabled="{Binding UiCanEditB100}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderB100"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextB100"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- B101 -->
+                        <TextBlock Text="B101" Foreground="#CBD5F5" Margin="0,10,0,0"/>
+                        <CheckBox Content="ON"
+                                  Foreground="White"
+                                  Margin="0,4,0,10"
+                                  IsChecked="{Binding B101On}"
+                                  IsEnabled="{Binding UiCanEditB101}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderB101"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextB101"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- B200 -->
+                        <TextBlock Text="B200" Foreground="#CBD5F5" Margin="0,10,0,0"/>
+                        <CheckBox Content="ON"
+                                  Foreground="White"
+                                  Margin="0,4,0,10"
+                                  IsChecked="{Binding B200On}"
+                                  IsEnabled="{Binding UiCanEditB200}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderB200"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextB200"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- B300 -->
+                        <TextBlock Text="B300" Foreground="#CBD5F5" Margin="0,10,0,0"/>
+                        <CheckBox Content="ON"
+                                  Foreground="White"
+                                  Margin="0,4,0,10"
+                                  IsChecked="{Binding B300On}"
+                                  IsEnabled="{Binding UiCanEditB300}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderB300"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextB300"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ====================== ANALÓGICAS ====================== -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Válvulas analógicas"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+
+                        <!-- TV400 -->
+                        <TextBlock Text="TV400" Foreground="#CBD5F5" Margin="0,8,0,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderTV400"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextTV400"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- LV200 -->
+                        <TextBlock Text="LV200" Foreground="#CBD5F5" Margin="0,10,0,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderLV200"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextLV200"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- LV201 -->
+                        <TextBlock Text="LV201" Foreground="#CBD5F5" Margin="0,10,0,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderLV201"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextLV201"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- FV300 -->
+                        <TextBlock Text="FV300" Foreground="#CBD5F5" Margin="0,10,0,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider x:Name="SliderFV300"
+                                    Width="260"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    ValueChanged="Slider_ValueChanged"/>
+                            <TextBox x:Name="TextFV300"
+                                     Width="45"
+                                     Margin="6,0,0,0"
+                                     TextAlignment="Center"
+                                     TextChanged="Text_ValueChanged"/>
+                            <TextBlock Text="%"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ====================== DIGITALES ====================== -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Válvulas digitales"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+
+                        <CheckBox Content="XV105"
+                                  Foreground="White"
+                                  Margin="0,6,0,0"
+                                  IsChecked="{Binding XV105Open}"/>
+                        <CheckBox Content="XV203"
+                                  Foreground="White"
+                                  Margin="0,6,0,0"
+                                  IsChecked="{Binding XV203Open}"/>
+                        <CheckBox Content="XV202"
+                                  Foreground="White"
+                                  Margin="0,6,0,0"
+                                  IsChecked="{Binding XV202Open}"/>
+                        <CheckBox Content="XV302"
+                                  Foreground="White"
+                                  Margin="0,6,0,0"
+                                  IsChecked="{Binding XV302Open}"/>
+                        <CheckBox Content="XV304"
+                                  Foreground="White"
+                                  Margin="0,6,0,0"
+                                  IsChecked="{Binding XV304Open}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ====================== HEATER ====================== -->
+                <Border Background="#1E293B" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+                    <CheckBox Content="R400"
+                              Foreground="White"
+                              FontWeight="Bold"
+                              IsChecked="{Binding HeaterOn}"
+                              IsEnabled="{Binding UiCanEditHeater}"/>
+                </Border>
+
+            </StackPanel>
+
+            <!-- ====================== INICIALIZACIÓN ====================== -->
+            <Border Background="#1E293B" CornerRadius="12" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Valores iniciales"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="T1 Nivel (%)" Foreground="#CBD5F5"/>
+                    <TextBox x:Name="TbT1Level"/>
+
+                    <TextBlock Text="T1 Temperatura (°C)" Foreground="#CBD5F5"/>
+                    <TextBox x:Name="TbT1Temp"/>
+
+                    <TextBlock Text="T2 Nivel (%)" Foreground="#CBD5F5"/>
+                    <TextBox x:Name="TbT2Level"/>
+
+                    <TextBlock Text="T3 Nivel (%)" Foreground="#CBD5F5"/>
+                    <TextBox x:Name="TbT3Level"/>
+
+                    <Button Content="Aplicar valores"
+                            Background="#2563EB"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Margin="0,10,0,0"
+                            Click="ApplyInitValues_Click"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+</Window>
